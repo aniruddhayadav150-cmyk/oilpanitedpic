@@ -4,6 +4,8 @@ Turn a photograph into a digital oil-painting-style portrait using Python. The p
 
 ## Preview
 
+Interactive browser demo: https://aniruddhayadav150-cmyk.github.io/oilpanitedpic/
+
 The included `closeup.png` is used as the default portrait.
 
 ## Features
