@@ -6,7 +6,7 @@ Turn a photograph into a digital oil-painting-style portrait using Python. The p
 
 Interactive browser demo: https://aniruddhayadav150-cmyk.github.io/oilpanitedpic/
 
-The included `closeup.png` is used as the default portrait.
+The portrait is upscaled 2x and gently sharpened for display. Use the **HD photo** control on the demo to download the enhanced image; it improves presentation but cannot recover detail that was not present in the original.
 
 ## Features
 
@@ -30,7 +30,8 @@ The included `closeup.png` is used as the default portrait.
 ```text
 oilpanitedpic/
 ├── oil_painter.py      # Main painting and animation script
-├── closeup.png         # Input portrait image (add your own)
+├── closeup.png         # Original input portrait
+├── closeup-enhanced.png # Sharpened 2x portrait used by default
 ├── requirements.txt    # Python dependencies
 └── README.md
 ```
@@ -54,10 +55,10 @@ pip install -r requirements.txt
 
 ### 3. Add your portrait
 
-Place an image named `closeup.png` in the project folder. The script reads the input image from this path:
+Place an image named `closeup.png` in the project folder. The script uses the included `closeup-enhanced.png` by default; change `IMAGE_PATH` to use your original or another image:
 
 ```python
-IMAGE_PATH = "closeup.png"
+IMAGE_PATH = "closeup-enhanced.png"
 ```
 
 To use a different image or filename, update `IMAGE_PATH` in `oil_painter.py`.

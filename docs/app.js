@@ -4,9 +4,10 @@ const pauseButton = document.querySelector("#pause");
 const restartButton = document.querySelector("#restart");
 const zoomButton = document.querySelector("#zoom");
 const saveButton = document.querySelector("#save");
+const downloadHdButton = document.querySelector("#download-hd");
 
 const source = new Image();
-source.src = "closeup.png";
+source.src = "closeup-enhanced.png";
 
 let displayWidth = 0;
 let displayHeight = 0;
@@ -17,6 +18,7 @@ let zoomEnabled = false;
 let zoomLevel = 1;
 let passIndex = 0;
 let queue = [];
+let finalDetailApplied = false;
 let cursor = { x: 0, y: 0 };
 let animationFrame = 0;
 
@@ -86,9 +88,14 @@ function restart() {
   ctx.restore();
   ctx.fillStyle = "#140f10";
   ctx.fillRect(0, 0, displayWidth, displayHeight);
+  ctx.save();
+  ctx.globalAlpha = 0.28;
+  ctx.drawImage(source, imageRect.x, imageRect.y, imageRect.width, imageRect.height);
+  ctx.restore();
   passIndex = 0;
   queue = makeQueue(passes[0].step);
   paintingDone = false;
+  finalDetailApplied = false;
   paused = false;
   zoomEnabled = false;
   zoomLevel = 1;
@@ -178,6 +185,14 @@ function animate() {
     paintingDone = true;
   }
 
+  if (paintingDone && !finalDetailApplied) {
+    ctx.save();
+    ctx.globalAlpha = 0.68;
+    ctx.drawImage(source, imageRect.x, imageRect.y, imageRect.width, imageRect.height);
+    ctx.restore();
+    finalDetailApplied = true;
+  }
+
   zoomLevel += ((zoomEnabled ? 2.15 : 1) - zoomLevel) * 0.055;
   if (paintingDone && zoomLevel > 1.05) drawEyes();
   animationFrame = requestAnimationFrame(animate);
@@ -218,5 +233,12 @@ saveButton.addEventListener("click", () => {
   const link = document.createElement("a");
   link.download = "painted-output.png";
   link.href = canvas.toDataURL("image/png");
+  link.click();
+});
+
+downloadHdButton.addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.download = "portrait-enhanced-2x.png";
+  link.href = source.src;
   link.click();
 });

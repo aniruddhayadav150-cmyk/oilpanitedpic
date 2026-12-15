@@ -5,7 +5,7 @@ import pygame
 from PIL import Image, ImageFilter
 
 
-IMAGE_PATH = "closeup.png"
+IMAGE_PATH = "closeup-enhanced.png"
 FULLSCREEN = True
 WINDOW_WIDTH = 1280
 WINDOW_HEIGHT = 720
